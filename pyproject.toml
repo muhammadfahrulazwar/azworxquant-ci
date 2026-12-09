@@ -1,0 +1,14 @@
+[project]
+name = "azworxquant"
+version = "0.1.0"
+description = "Offline-first quantitative research foundation; paper-only"
+requires-python = ">=3.12,<3.15"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyrefly]
+python-version = "3.13.0"
+project-includes = ["azworxquant", "tests"]
+search-path = ["."]

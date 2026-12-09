@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "seed": 20,
+  "minutes_per_session": 64,
+  "sessions": [
+    {"date": "2026-01-12", "regime": "ranging", "phase": 0},
+    {"date": "2026-01-13", "regime": "trend", "phase": 1},
+    {"date": "2026-01-14", "regime": "volatility", "phase": 2},
+    {"date": "2026-01-15", "regime": "mixed", "phase": 3}
+  ],
+  "sealed_holdout": {"start_utc": "2026-01-16T14:00:00+00:00", "policy": "reserved; no quote payload admitted in Mission 20"}
+}

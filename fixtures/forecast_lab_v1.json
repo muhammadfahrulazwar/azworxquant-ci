@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "generator": "azworxquant.v6.forecast_data.synthetic_series",
+  "classification": "generated-synthetic-only",
+  "approved_external_partition": "development",
+  "development": {
+    "trend": "d4bfa17a96c7665bc7ac0f2379a9207f39969f8dad7de1f8d3ebee6cf5af7755",
+    "sideways": "3bb4a622936f609eb06dfebc58814136c95e2d12792422ceef5994dbc4f99825",
+    "volatility": "04b2802a55e781886413f0dd2c5360f107900f06013152a5e2a2f2de9e9e2529",
+    "regime-shift": "654ea5e00268b99655ee1875b9c1f2ae3ea5d010e763025f9a34af258e93d028",
+    "gaps": "5accad93ace7fe0c3a371462166d618a2ba3389c300829e7b9e8830a5e2bc065"
+  }
+}

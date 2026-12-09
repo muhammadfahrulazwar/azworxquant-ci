@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "mode": "offline",
+  "limits": {"requests": 1, "tokens": 8192, "spend_nano_usd": 0},
+  "routes": {},
+  "providers": [
+    {
+      "id": "dedicated_forecast",
+      "display_name": "Owner-configured numerical endpoint",
+      "protocol": "numerical-forecast-v1",
+      "capabilities": ["forecast"],
+      "api_base_url": "https://forecast.example.invalid/v1",
+      "forecast_path": "/predict",
+      "api_key_env_var": "AQ_FORECAST_API_KEY",
+      "non_loopback_approved": true,
+      "enabled": false,
+      "models": {"owner/model-v1": {"tier": "unknown"}},
+      "default_model": "owner/model-v1",
+      "forecast_context": 64,
+      "forecast_max_horizon": 8,
+      "forecast_point_statistic": "mean",
+      "forecast_quantiles": [0.1, 0.9],
+      "limits": {"requests": 1, "tokens": 8192, "spend_nano_usd": 0}
+    }
+  ]
+}

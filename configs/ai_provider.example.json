@@ -1,0 +1,29 @@
+{
+  "provider_name": "9router",
+  "api_base_url": "http://localhost:20128/v1",
+  "default_model": "",
+  "allowed_models": [],
+  "free_models": [],
+  "role_models": {
+    "MacroAnalyst": "",
+    "StructureAnalyst": "",
+    "PredictionAnalyst": "",
+    "RiskReviewer": "",
+    "ChallengerProposer": "",
+    "Evaluator": "",
+    "ReflectionArchivist": ""
+  },
+  "max_context_tokens": 2048,
+  "max_output_tokens": 256,
+  "max_total_tokens": 16384,
+  "max_response_bytes": 65536,
+  "request_budget": 20,
+  "timeout_seconds": 10.0,
+  "max_retries": 1,
+  "fallback_policy": "deterministic",
+  "external_inference_enabled": false,
+  "paid_usage_permitted": false,
+  "non_loopback_approved": false,
+  "authorized_synthetic_only": true,
+  "api_key_env_var": "AZWORX_AI_API_KEY"
+}

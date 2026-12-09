@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "mode": "offline",
+  "limits": {
+    "requests": 7,
+    "tokens": 16000,
+    "spend_nano_usd": 0
+  },
+  "providers": [
+    {
+      "id": "custom_gateway_a",
+      "display_name": "Custom gateway A",
+      "protocol": "openai-compatible",
+      "capabilities": [
+        "chat",
+        "structured_output"
+      ],
+      "api_base_url": "https://gateway-a.example.invalid/v1",
+      "api_key_env_var": "AZWORX_CUSTOM_A_API_KEY",
+      "models": {
+        "example/model-a": {
+          "tier": "unknown"
+        }
+      },
+      "default_model": "example/model-a",
+      "enabled": false,
+      "non_loopback_approved": true,
+      "execution": "remote",
+      "limits": {
+        "requests": 7,
+        "tokens": 16000,
+        "spend_nano_usd": 0
+      }
+    },
+    {
+      "id": "custom_gateway_b",
+      "display_name": "Custom gateway B",
+      "protocol": "openai-compatible",
+      "capabilities": [
+        "chat",
+        "structured_output"
+      ],
+      "api_base_url": "https://gateway-b.example.invalid/v1",
+      "api_key_env_var": "AZWORX_CUSTOM_B_API_KEY",
+      "models": {
+        "example/model-b": {
+          "tier": "unknown"
+        }
+      },
+      "default_model": "example/model-b",
+      "enabled": false,
+      "non_loopback_approved": true,
+      "execution": "remote",
+      "limits": {
+        "requests": 7,
+        "tokens": 16000,
+        "spend_nano_usd": 0
+      }
+    }
+  ],
+  "routes": {
+    "MacroAnalyst": [
+      {
+        "provider": "custom_gateway_a"
+      }
+    ],
+    "StructureAnalyst": [
+      {
+        "provider": "custom_gateway_b"
+      }
+    ],
+    "PredictionAnalyst": [
+      {
+        "provider": "custom_gateway_a"
+      }
+    ],
+    "RiskReviewer": [
+      {
+        "provider": "custom_gateway_b"
+      }
+    ],
+    "ChallengerProposer": [
+      {
+        "provider": "custom_gateway_a"
+      }
+    ],
+    "Evaluator": [
+      {
+        "provider": "custom_gateway_b"
+      }
+    ],
+    "ReflectionArchivist": [
+      {
+        "provider": "custom_gateway_a"
+      }
+    ]
+  }
+}

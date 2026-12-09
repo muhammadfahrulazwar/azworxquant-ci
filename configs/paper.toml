@@ -1,0 +1,10 @@
+# Foundation settings: no execution adapter exists in v0.1.0.
+mode = "paper"
+venue = "binance_vision"
+symbol = "BTC_USDT"
+timeframe = "1h"
+leverage = 1
+allow_short = false
+live_enabled = false
+llm_execution = false
+paid_services = false

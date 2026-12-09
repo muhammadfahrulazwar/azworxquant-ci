@@ -1,0 +1,5 @@
+# REFERENCE wheel only (PyPI). It is recorded as reference_wheel_sha256 in admission evidence and is never admitted for
+# historical data. Admission requires the audited rebuilt wheel; see docs/v6/MISSION_14_NATIVE_EVIDENCE_PROCEDURE.md.
+# Isolated RC10 evaluation, CPython 3.13 Linux x86-64 (glibc 2.34+).
+nautilus_trader==2.0.0rc10 \
+    --hash=sha256:95a69f10da998add261980d0d9e4555c1c2529561f8b06b9a97eab4ad4273df6

@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "market_recipe_sha256": "121d3e3df0ca8ce8c0bdc68248e2e5b106b5c499ed8e88a7bcac2aec11d2bad2",
+  "instrument": "XAU/USD.V6SIM",
+  "timeframe": "M1",
+  "development_session": "2026-01-12",
+  "macro": [
+    {"indicator":"DGS2","period":"2026-01-12","vintage":"initial","status":"published","scheduled":"2026-01-12T14:05:00+00:00","published":"2026-01-12T14:06:00+00:00","acquired":"2026-01-12T14:09:00+00:00","actual":"3.71"},
+    {"indicator":"DGS2","period":"2026-01-12","vintage":"revision","status":"revised","scheduled":"2026-01-12T14:25:00+00:00","published":"2026-01-12T14:26:00+00:00","acquired":"2026-01-12T14:35:00+00:00","actual":"3.72","revised_previous":"3.71"},
+    {"indicator":"DGS2","period":"2026-01-12","vintage":"late-acquired","status":"revised","published":"2026-01-12T14:50:00+00:00","acquired":"2026-01-12T16:00:00+00:00","actual":"3.76"},
+    {"indicator":"DGS10","period":"2026-01-12","vintage":"initial","status":"published","published":"2026-01-12T14:11:00+00:00","acquired":"2026-01-12T14:15:00+00:00","actual":"4.11"},
+    {"indicator":"DFII10","period":"2025-12-01","vintage":"stale","status":"published","published":"2025-12-01T20:00:00+00:00","acquired":"2025-12-01T20:02:00+00:00","actual":"1.91"},
+    {"indicator":"CPIAUCSL","period":"2025-12-01","vintage":"calendar","status":"scheduled","scheduled":"2026-01-12T14:40:00+00:00","acquired":"2026-01-12T14:00:00+00:00"},
+    {"indicator":"CPIAUCSL","period":"2025-12-01","vintage":"future","status":"published","scheduled":"2026-01-12T14:40:00+00:00","published":"2026-01-13T14:30:00+00:00","acquired":"2026-01-13T14:31:00+00:00","actual":"326.07"}
+  ]
+}

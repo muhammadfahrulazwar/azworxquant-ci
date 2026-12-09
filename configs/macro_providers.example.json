@@ -1,0 +1,15 @@
+[
+  {
+    "id": "fred-local",
+    "adapter": "fred-export",
+    "datasets": ["CPIAUCSL", "CPILFESL", "DGS2", "DGS10", "DFII10"],
+    "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+    "authentication": "api-key",
+    "credential_env": "AZWORX_MACRO_FRED_KEY",
+    "rate_per_minute": 0,
+    "request_budget": 0,
+    "rights_reference": "https://fred.stlouisfed.org/legal/",
+    "retain": false,
+    "redistribute": false
+  }
+]

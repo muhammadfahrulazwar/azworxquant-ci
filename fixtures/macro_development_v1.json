@@ -1,0 +1,367 @@
+[
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2024-04-01",
+    "vintage": "initial",
+    "acquired": "2024-05-15T12:30:00Z",
+    "actual": "310.0",
+    "published": "2024-05-15T12:30:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2024-05-15T12:30:00Z"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-02-01",
+    "vintage": "initial",
+    "acquired": "2025-03-12T12:30:00Z",
+    "actual": "318.0",
+    "published": "2025-03-12T12:30:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2025-03-12T12:30:00Z"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-10T12:30:00Z",
+    "actual": "318.7",
+    "published": "2025-04-10T12:30:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2025-04-10T12:30:00Z"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-04-01",
+    "vintage": "initial",
+    "acquired": "2025-05-13T12:45:00Z",
+    "actual": "319.3",
+    "published": "2025-05-13T12:45:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2025-05-13T12:30:00Z"
+  },
+  {
+    "indicator": "CPILFESL",
+    "period": "2024-04-01",
+    "vintage": "initial",
+    "acquired": "2024-05-15T12:30:00Z",
+    "actual": "315.0",
+    "published": "2024-05-15T12:30:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2024-05-15T12:30:00Z"
+  },
+  {
+    "indicator": "CPILFESL",
+    "period": "2025-02-01",
+    "vintage": "initial",
+    "acquired": "2025-03-12T12:30:00Z",
+    "actual": "324.1",
+    "published": "2025-03-12T12:30:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2025-03-12T12:30:00Z"
+  },
+  {
+    "indicator": "CPILFESL",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-10T12:30:00Z",
+    "actual": "325.0",
+    "published": "2025-04-10T12:30:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2025-04-10T12:30:00Z"
+  },
+  {
+    "indicator": "CPILFESL",
+    "period": "2025-04-01",
+    "vintage": "initial",
+    "acquired": "2025-05-13T12:45:00Z",
+    "actual": "325.7",
+    "published": "2025-05-13T12:45:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "scheduled": "2025-05-13T12:30:00Z"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-04-01",
+    "vintage": "schedule",
+    "acquired": "2025-05-01T14:00:00Z",
+    "actual": null,
+    "status": "scheduled",
+    "scheduled": "2025-05-13T08:30:00-04:00"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-04-01",
+    "vintage": "revision-1",
+    "acquired": "2025-06-12T12:30:00Z",
+    "actual": "319.8",
+    "published": "2025-06-12T12:30:00Z",
+    "publication_verified": true,
+    "status": "revised",
+    "previous": "318.7",
+    "revised_previous": "318.8"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-05-01",
+    "vintage": "initial",
+    "acquired": "2025-06-12T12:30:00Z",
+    "actual": "320.1",
+    "published": "2025-06-12T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "PCEPI",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-30T12:30:00Z",
+    "actual": "126.2",
+    "published": "2025-04-30T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "PCEPILFE",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-30T12:30:00Z",
+    "actual": "125.7",
+    "published": "2025-04-30T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "PPIACO",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-30T12:30:00Z",
+    "actual": "251.8",
+    "published": "2025-04-30T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "PAYEMS",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-30T12:30:00Z",
+    "actual": "159221",
+    "published": "2025-04-30T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "UNRATE",
+    "period": "2025-03-01",
+    "vintage": "initial",
+    "acquired": "2025-04-30T12:30:00Z",
+    "actual": "4.2",
+    "published": "2025-04-30T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "A191RL1Q225SBEA",
+    "period": "2025-01-01",
+    "vintage": "initial",
+    "acquired": "2025-04-30T12:30:00Z",
+    "actual": "-0.2",
+    "published": "2025-04-30T12:30:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DGS2",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "3.86",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DGS2",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "3.97",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DGS10",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "4.30",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DGS10",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "4.42",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DFII10",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "1.98",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DFII10",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "2.06",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "EFFR",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "4.33",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "EFFR",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "4.33",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DFEDTARL",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "4.25",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DFEDTARL",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "4.25",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DFEDTARU",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "4.50",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DFEDTARU",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "4.50",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DTWEXBGS",
+    "period": "2025-05-13",
+    "vintage": "initial",
+    "acquired": "2025-05-14T13:00:00Z",
+    "actual": "122.3",
+    "published": "2025-05-14T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "DTWEXBGS",
+    "period": "2025-05-14",
+    "vintage": "initial",
+    "acquired": "2025-05-15T13:00:00Z",
+    "actual": "122.7",
+    "published": "2025-05-15T13:00:00Z",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "ICSA",
+    "period": "2025-05-10",
+    "vintage": "notice",
+    "acquired": "2025-05-15T12:30:00Z",
+    "actual": null,
+    "status": "unavailable",
+    "scheduled": "2025-05-15T12:30:00Z"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-01-01",
+    "vintage": "initial",
+    "acquired": "2025-02-12T08:30:00-05:00",
+    "actual": "317.1",
+    "published": "2025-02-12T08:30:00-05:00",
+    "publication_verified": true,
+    "status": "published"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-03-01",
+    "vintage": "isolated-test",
+    "acquired": "2025-06-01T12:00:00Z",
+    "actual": "555",
+    "published": "2025-06-01T12:00:00Z",
+    "publication_verified": true,
+    "status": "published",
+    "partition": "holdout"
+  },
+  {
+    "indicator": "CPIAUCSL",
+    "period": "2025-05-01",
+    "vintage": "schedule",
+    "status": "scheduled",
+    "acquired": "2025-05-14T15:00:00Z",
+    "scheduled": "2025-06-12T12:30:00Z"
+  },
+  {
+    "indicator": "PCEPI",
+    "period": "2025-04-01",
+    "vintage": "schedule",
+    "status": "scheduled",
+    "acquired": "2025-04-30T14:00:00Z",
+    "scheduled": "2025-05-30T12:30:00Z"
+  }
+]
