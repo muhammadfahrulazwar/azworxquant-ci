@@ -252,17 +252,27 @@ class TestMission08Learning(unittest.TestCase):
             self.assertIn("#learning-episodes", html_text)
             self.assertIn(exp1, html_text)
 
+            require_browser = os.environ.get("AQ_REQUIRE_BROWSER") == "1"
             try:
                 from playwright.sync_api import sync_playwright
             except ImportError:
+                if require_browser:
+                    raise
                 return
             with sync_playwright() as p:
                 browser = None
-                for kwargs in ({"channel": "msedge"}, {"channel": "chrome"}, {}):
+                channel = os.environ.get("AQ_PLAYWRIGHT_CHANNEL")
+                if require_browser:
+                    options = ({"channel": channel} if channel else {},)
+                else:
+                    options = ({"channel": "msedge"}, {"channel": "chrome"}, {})
+                for kwargs in options:
                     try:
                         browser = p.chromium.launch(**kwargs)
                         break
                     except Exception:
+                        if require_browser:
+                            raise
                         continue
                 if browser is None:
                     return

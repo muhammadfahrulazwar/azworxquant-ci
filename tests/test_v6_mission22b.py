@@ -16,6 +16,7 @@ from azworxquant.v6.ai_gateway import AttemptError
 from azworxquant.v6.research_intelligence import external_profile_binding
 from azworxquant.v6.terminal_broker import TerminalBroker
 from azworxquant.v6.terminal_jobs import Jobs, JobError
+from test_v6_mission18 import require_terminal
 
 
 def _write_gateway_config(path: Path, *, mode="free-only", tier="free", paid_price=0, port=None, registry_limits=None, provider_limits=None):
@@ -294,6 +295,7 @@ class Mission22BTests(unittest.TestCase):
             self.assertEqual(len(calls), 1)
 
     def test_terminal_secret_endpoint_and_security_status(self):
+        require_terminal()
         import http.cookiejar
         import socket
         import urllib.error
@@ -526,14 +528,20 @@ class Mission22BTests(unittest.TestCase):
 
     def test_provider_settings_edge_ui(self):
         from importlib.util import find_spec
+
+        if os.name != "nt":
+            self.skipTest("Microsoft Edge provider settings scenario requires Windows")
+        if find_spec("playwright") is None:
+            if os.getenv("AQ_REQUIRE_BROWSER") == "1":
+                self.fail("pinned Playwright dependency required for Microsoft Edge")
+            self.skipTest("optional Playwright dependency unavailable")
+        require_terminal()
+
         import http.server
         import socket
         import urllib.request
         import uvicorn
         from azworxquant.v6.terminal import create_app
-
-        if os.name != "nt" or find_spec("playwright") is None:
-            self.skipTest("Microsoft Edge browser test requires Windows and playwright")
 
         from playwright.sync_api import sync_playwright
 
@@ -621,6 +629,7 @@ class Mission22BTests(unittest.TestCase):
                     gw_thread.join(timeout=5)
 
     def test_fresh_launch_save_connect_and_research_job(self):
+        require_terminal()
         import http.cookiejar
         import http.server
         import socket
@@ -812,14 +821,20 @@ class Mission22BTests(unittest.TestCase):
 
     def test_provider_settings_edge_ui(self):
         from importlib.util import find_spec
+
+        if os.name != "nt":
+            self.skipTest("Microsoft Edge provider settings scenario requires Windows")
+        if find_spec("playwright") is None:
+            if os.getenv("AQ_REQUIRE_BROWSER") == "1":
+                self.fail("pinned Playwright dependency required for Microsoft Edge")
+            self.skipTest("optional Playwright dependency unavailable")
+        require_terminal()
+
         import http.server
         import socket
         import urllib.request
         import uvicorn
         from azworxquant.v6.terminal import create_app
-
-        if os.name != "nt" or find_spec("playwright") is None:
-            self.skipTest("Microsoft Edge browser test requires Windows and playwright")
 
         from playwright.sync_api import sync_playwright
 
@@ -910,6 +925,7 @@ class Mission22BTests(unittest.TestCase):
                     gw_thread.join(timeout=5)
 
     def test_fresh_launch_save_connect_and_research_job(self):
+        require_terminal()
         import http.cookiejar
         import http.server
         import socket

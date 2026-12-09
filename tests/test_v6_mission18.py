@@ -22,7 +22,7 @@ import urllib.request
 
 from azworxquant.v6.admission import require_research_source
 from azworxquant.v6.runtime import DEFAULT_FIXTURE
-from azworxquant.v6.terminal_jobs import Jobs, open_readonly
+from azworxquant.v6.terminal_jobs import Jobs, controlled_root, open_readonly, safe_file
 from azworxquant.v6.terminal_evidence import dataset
 
 REPO = Path(__file__).resolve().parents[1]
@@ -140,6 +140,64 @@ class TerminalCoreTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "configured root"):
                 with open_readonly(root, "symlink.sqlite"):
                     pass
+
+    def test_artifact_identifiers_are_local_regular_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            root = base / "artifacts"
+            root.mkdir()
+            artifact = root / "result.json"
+            artifact.write_bytes(b"{}")
+            (base / "outside.json").write_bytes(b"{}")
+            (root / "directory").mkdir()
+            self.assertEqual(safe_file(root, artifact.name, limit=2), artifact)
+            for name in ("../outside.json", r"..\outside.json", str(base / "outside.json"),
+                         "directory", "missing", "result.json:alternate", "result.json.",
+                         "NUL", "..", ""):
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "configured root"):
+                    safe_file(root, name)
+            with self.assertRaisesRegex(ValueError, "configured root"):
+                safe_file(root, artifact.name, limit=1)
+            private = base / "PRIVATE_HISTDATA"
+            private.mkdir()
+            (private / artifact.name).write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "configured root"):
+                safe_file(private, artifact.name)
+
+    def test_artifact_root_rejects_directory_redirects(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            outside = base / "outside"
+            child = outside / "nested"
+            child.mkdir(parents=True)
+            (child / "result.json").write_bytes(b"{}")
+            alias = base / "alias"
+            if os.name == "nt":
+                subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(alias), str(outside)],
+                               check=True, capture_output=True)
+            else:
+                alias.symlink_to(outside, target_is_directory=True)
+            try:
+                with self.assertRaisesRegex(ValueError, "configured root"):
+                    safe_file(alias / "nested", "result.json")
+                with self.assertRaisesRegex(ValueError, "reparse points"):
+                    controlled_root(alias / "new")
+            finally:
+                if os.name == "nt":
+                    alias.rmdir()
+                else:
+                    alias.unlink()
+
+    @unittest.skipUnless(os.name == "nt", "Windows path spelling requires Windows")
+    def test_artifact_accepts_windows_case_and_temp_spelling(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            artifact = root / "result.json"
+            artifact.write_bytes(b"{}")
+            changed_drive_case = Path(root.drive.swapcase() + str(root)[len(root.drive):])
+            self.assertNotEqual(str(changed_drive_case), str(root))
+            self.assertEqual(safe_file(changed_drive_case, "RESULT.JSON"), artifact)
+            self.assertEqual(safe_file(Path(temp), artifact.name), artifact)
 
     def test_queue_cancellation_deduplication_and_restart(self):
         with tempfile.TemporaryDirectory() as tmp:

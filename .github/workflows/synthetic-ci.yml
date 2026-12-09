@@ -32,7 +32,15 @@ jobs:
       - run: python tools/check_ci_snapshot.py
       - run: python -m azworxquant doctor
       - run: python -m azworxquant replay fixtures/synthetic_btc_idr_1h.jsonl
-      - run: python -m unittest discover -s tests -v
+      - run: python -m tools.run_ci_tests
+      - name: Upload sanitized test outcomes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-outcomes-${{ github.job }}-${{ matrix.os }}-${{ matrix.python }}
+          path: ci-test-outcomes.json
+          if-no-files-found: ignore
+          retention-days: 14
   browser-and-reference-parity:
     strategy:
       fail-fast: false
@@ -90,4 +98,12 @@ jobs:
           if ((Get-FileHash $license -Algorithm SHA256).Hash -ne "70c9d5382506dd184465425c08a99ad9bd6d9ac1313c252968ba0b585e5ef823") { throw "License digest mismatch" }
           "AQ_LIGHTWEIGHT_BUNDLE=$bundle" >> $env:GITHUB_ENV
           "AQ_LIGHTWEIGHT_LICENSE=$license" >> $env:GITHUB_ENV
-      - run: python -m unittest discover -s tests -v
+      - run: python -m tools.run_ci_tests
+      - name: Upload sanitized test outcomes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-outcomes-${{ github.job }}-${{ matrix.os }}-${{ matrix.python }}
+          path: ci-test-outcomes.json
+          if-no-files-found: ignore
+          retention-days: 14

@@ -6,10 +6,12 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 import json
 from math import isfinite
+import ntpath
 import os
 import re
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sqlite3
+import stat
 import subprocess
 import sys
 import threading
@@ -35,20 +37,57 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def _checked_root(path, *, strict):
+    root = Path(path).absolute()
+    if ".." in root.parts or (os.name == "nt" and root.drive.startswith(("\\\\?\\", "\\\\.\\"))):
+        raise ValueError("artifact root uses traversal or a device namespace")
+    for component in (*reversed(root.parents), root):
+        try:
+            metadata = component.lstat()
+        except FileNotFoundError:
+            if strict:
+                raise
+            continue
+        if _is_link(metadata):
+            raise ValueError("artifact root must not contain links or reparse points")
+    # Windows can expand a normal short-name alias without traversing a link.
+    canonical = root.resolve(strict=strict)
+    if "private_histdata" in {part.casefold() for part in canonical.parts}:
+        raise ValueError("artifact roots must be outside private historical directories")
+    return canonical
+
+
+def _is_link(metadata):
+    return (stat.S_ISLNK(metadata.st_mode)
+            or bool(getattr(metadata, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT))
+
+
 def controlled_root(path):
-    root = Path(path).absolute().resolve()
-    if root.is_relative_to(REPO) or "private_histdata" in {part.lower() for part in root.parts}:
-        raise ValueError("terminal roots must be outside the checkout and private historical directories")
+    root = _checked_root(path, strict=False)
+    if root.is_relative_to(REPO):
+        raise ValueError("terminal roots must be outside the checkout")
     return root
 
 
 def safe_file(root, name, *, limit=SQLITE_LIMIT):
     """Restrict server-owned artifact identifiers to regular local files."""
-    path = root / name
-    if (path.resolve() != path or path.is_symlink() or not path.is_file()
-            or path.stat().st_size > limit):
-        raise ValueError("artifact unavailable or outside the configured root")
-    return path
+    try:
+        reserved = ntpath.isreserved(name) if hasattr(ntpath, "isreserved") else PureWindowsPath(name).is_reserved()
+        if (not name or name in {".", ".."} or any(char in name for char in "/\\:")
+                or name.endswith((".", " ")) or reserved):
+            raise ValueError("invalid artifact name")
+        canonical_root = _checked_root(root, strict=True)
+        path = canonical_root / name
+        metadata = path.lstat()
+        if (_is_link(metadata) or not stat.S_ISREG(metadata.st_mode)
+                or metadata.st_size > limit):
+            raise ValueError("invalid artifact type or size")
+        resolved = path.resolve(strict=True)
+        if resolved.parent != canonical_root or resolved != path:
+            raise ValueError("artifact escaped its root")
+        return resolved
+    except (OSError, ValueError, RuntimeError):
+        raise ValueError("artifact unavailable or outside the configured root") from None
 
 
 @contextmanager

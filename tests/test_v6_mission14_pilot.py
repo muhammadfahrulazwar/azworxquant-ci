@@ -76,11 +76,18 @@ class DashboardGateBrowserTests(unittest.TestCase):
             self.skipTest("playwright not installed")
         with sync_playwright() as p:
             browser = None
-            for kwargs in ({"channel": "msedge"}, {"channel": "chrome"}, {}):
+            channel = os.environ.get("AQ_PLAYWRIGHT_CHANNEL")
+            if require:
+                options = ({"channel": channel} if channel else {},)
+            else:
+                options = ({"channel": "msedge"}, {"channel": "chrome"}, {})
+            for kwargs in options:
                 try:
                     browser = p.chromium.launch(**kwargs)
                     break
                 except Exception:
+                    if require:
+                        raise
                     continue
             if browser is None:
                 if require:

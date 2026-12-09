@@ -135,11 +135,18 @@ class TestMission09Runtime(unittest.TestCase):
 
             with sync_playwright() as p:
                 browser = None
-                for kwargs in ({"channel": "msedge"}, {"channel": "chrome"}, {}):
+                channel = os.environ.get("AQ_PLAYWRIGHT_CHANNEL")
+                if require_browser:
+                    options = ({"channel": channel} if channel else {},)
+                else:
+                    options = ({"channel": "msedge"}, {"channel": "chrome"}, {})
+                for kwargs in options:
                     try:
                         browser = p.chromium.launch(**kwargs)
                         break
                     except Exception:
+                        if require_browser:
+                            raise
                         continue
                 if browser is None:
                     if require_browser:
