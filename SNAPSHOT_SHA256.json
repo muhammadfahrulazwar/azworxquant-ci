@@ -1,6 +1,6 @@
 {
   ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
-  ".github/workflows/synthetic-ci.yml": "4e4d3b539b3205b16632f4a1b8db0ac5196d3226788d7706a912b1a0e98e6cc9",
+  ".github/workflows/synthetic-ci.yml": "932bb1a927cd1fec89e7e0c073fc9c9d1a736f6e4ecf36572a39549f4d3603c4",
   ".gitignore": "07afdc4daa2ef87909dedf5342e3070748a8d49e948678fa7a789b631639c13a",
   ".python-version": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
   "PUBLIC_RELEASE_CHECKLIST.md": "81e520f93cadf3179b8cd03f5ab7658994e2ca937a903394b1f76dd165aeb95b",

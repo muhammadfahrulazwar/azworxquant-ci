@@ -30,6 +30,17 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python tools/check_release_privacy.py --tracked
       - run: python tools/check_ci_snapshot.py
+      - name: Install locked Windows timezone data
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $entry = @(Get-Content requirements-v6-terminal.txt | Where-Object { $_ -match '^tzdata==' })
+          if ($entry.Count -ne 1) { throw 'Expected exactly one locked tzdata requirement' }
+          $lock = Join-Path $env:RUNNER_TEMP 'aq-foundation-tzdata.txt'
+          $entry[0] | Set-Content -Path $lock -Encoding ascii
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r $lock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "from zoneinfo import ZoneInfo; ZoneInfo('America/New_York')"
       - run: python -m azworxquant doctor
       - run: python -m azworxquant replay fixtures/synthetic_btc_idr_1h.jsonl
       - run: python -m tools.run_ci_tests
